@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAJESHWARA — Student Salon (Wix-style)</title>
+  <meta name="description" content="RAJESHWARA — Student project inspired by a Wix salon layout" />
+  <style>
+    /* Simple, student-friendly single-file site that mimics the Wix layout in your screenshots.
+       Comments added so teachers can follow. */
+    :root{--pink:#f4c7be;--black:#0b0b0b;--white:#fff;--muted:#666;--maxw:1200px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}
+    .wrap{max-width:var(--maxw);margin:0 auto}
+
+    /* ---------- Top bar / header ---------- */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+    .brand{font-weight:700;letter-spacing:1px}
+    nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+    nav a{color:#111;text-decoration:none;font-size:14px}
+
+    /* ---------- HERO (big image with Welcome) ---------- */
+    .hero{
+      position:relative;height:520px;overflow:hidden;background:#f3e7e6;
+    }
+    /* Use your uploaded hero image here */
+    .hero .bg{position:absolute;inset:0;background-image:url('/mnt/data/f3a3425e-d966-4a48-afc4-e1631ec078b2.png');background-size:cover;background-position:center}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(to right, rgba(11,11,11,0.45) 20%, rgba(11,11,11,0.15) 60%)}
+    .hero .content{position:relative;z-index:2;color:var(--white);max-width:880px;padding:80px 60px}
+    .hero h1{font-family:'Times New Roman',serif;font-size:84px;margin:0 0 10px;color:#fff}
+    .hero p{margin:0;color:#fff;font-size:18px}
+
+    /* left social icons (stacked) */
+    .social-left{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:4}
+    .social-left a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.9);color:#111;text-decoration:none;font-weight:700}
+
+    /* right dots */
+    .dots-right{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+    .dots-right span{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,0.6);background:transparent;display:inline-block}
+
+    /* ---------- Feature tiles (grid like Wix) ---------- */
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:36px 24px;align-items:stretch}
+    .tile{position:relative;overflow:hidden;height:200px}
+    .tile .img{position:absolute;inset:0;background-size:cover;background-position:center}
+    .tile .label{position:relative;z-index:2;padding:18px;background:rgba(244,199,190,0.92);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .tile .label h4{margin:0;font-size:20px}
+    .tile .label a{margin-top:8px;font-size:13px;color:#333;text-decoration:none}
+
+    /* make the center tiles have black box (as in screenshots) */
+    .tile.black .label{background:#111;color:#fff}
+    .tile.black .label a{color:#f4c7be}
+
+    /* ---------- Dark services list (boxed cards) ---------- */
+    .services-dark{background:#0b0b0b;color:#fff;padding:48px 24px}
+    .service-list{max-width:760px;margin:0 auto;display:grid;gap:22px}
+    .svc{border:2px solid rgba(255,255,255,0.12);padding:26px}
+    .svc h3{margin:0;color:#fff}
+    .svc p{color:#ddd}
+    .svc .meta{margin-top:12px;color:#f4c7be}
+    .svc button{margin-top:12px;padding:10px 16px;border:none;background:var(--pink);color:#111;cursor:pointer}
+
+    /* ---------- Testimonials ---------- */
+    .testimonials{padding:48px 24px;text-align:center}
+    .testimonials h2{font-family:'Times New Roman',serif;font-size:36px;margin-bottom:18px}
+    .test-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
+    .t{background:#fff;padding:22px;border-radius:6px}
+
+    /* ---------- Contact (bokeh background) ---------- */
+    .contact-cta{background-image:url('/mnt/data/144b473a-6adf-45d5-9ce9-97beace8b0ff.png');background-size:cover;background-position:center;padding:60px 24px}
+    .contact-box{max-width:340px;margin:0 auto;background:#111;color:#fff;padding:20px}
+    .contact-box input, .contact-box textarea{width:100%;padding:8px;margin:8px 0;border-radius:4px;border:none}
+    .contact-box button{width:100%;padding:10px;border:none;background:var(--pink);color:#111}
+
+    /* ---------- Footer ---------- */
+    footer{background:#111;color:#ddd;padding:16px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:1000px){.tiles{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:56px;height:auto;padding-right:20px}}
+    @media (max-width:600px){.tiles{grid-template-columns:1fr}.hero{height:320px}.hero h1{font-size:32px;padding:20px}.nav{display:none}.test-row{grid-template-columns:1fr}}
+    /* --- Basic animations for user-friendly feel --- */
+  .tile, .svc, .t {transition: transform 0.3s ease, box-shadow 0.3s ease;}
+  .tile:hover, .svc:hover, .t:hover {transform: translateY(-6px);box-shadow:0 8px 18px rgba(0,0,0,0.15);} 
+  .hero h1 {transition: letter-spacing 0.4s ease;} 
+  .hero h1:hover {letter-spacing:3px;} 
+
+  /* Smooth fade-in animation for sections */
+  section {animation: fadeIn 0.8s ease;} 
+  @keyframes fadeIn {from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">RAJESHWARA</div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay"></div>
+
+    <div class="social-left">
+      <a href="#">f</a>
+      <a href="#">t</a>
+      <a href="#">i</a>
+    </div>
+    <div class="dots-right" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="wrap content">
+      <h1>Welcome</h1>
+      <p>To RAJESHWARA — a student-made salon website inspired by the example you provided.</p>
+    </div>
+  </section>
+
+  <!-- FEATURE TILES (facials, makeup, hair styling, nails) -->
+  <div class="tiles wrap" style="margin-top:18px">
+    <div class="tile" style="grid-column:span 1">
+      <div class="img" style="background-image:url('/mnt/data/0e2ca2d2-ff81-4fb3-9536-453b139a6fd2.png')"></div>
+      <div class="label"><h4>FACIALS</h4><a href="#contact">BOOK NOW &gt;</a></div>
+    </div>
+
+    <div class="tile black">
+      <div class="img" style="background-image:url('/mnt/data/3815279a-5566-4cef-951c-a4f61944d7e0.png')"></div>
+      <div class="label"><h4>MAKE UP</h4><a href="#contact">BOOK NOW &gt;</a></div>
+    </div>
+
+    <div class="tile">
+      <div class="img" style="background-image:url('/mnt/data/ee80f1eb-e6e4-4155-8443-ca7062fceeda.png')"></div>
+      <div class="label"><h4>HAIR STYLING</h4><a href="#contact">BOOK NOW &gt;</a></div>
+    </div>
+
+    <div class="tile">
+      <div class="img" style="background-image:url('/mnt/data/2ba6b865-786f-45c3-9b2b-7704a36bc9d7.png')"></div>
+      <div class="label"><h4>NAILS</h4><a href="#contact">BOOK NOW &gt;</a></div>
+    </div>
+  </div>
+
+  <!-- DARK SERVICES LIST (boxed items with book button) -->
+  <section class="services-dark" id="services">
+    <div class="wrap">
+      <h2 style="text-align:center;margin-top:0;color:#fff;font-family:serif">Book Now</h2>
+      <div class="service-list">
+        <!-- Repeatable service card: change title, time, price -->
+        <div class="svc">
+          <h3>Haircut (Men / Women)</h3>
+          <p>Simple precision haircut for everyday style.</p>
+          <div class="meta">30 min — ₹150</div>
+          <button>Book It</button>
+        </div>
+
+        <div class="svc">
+          <h3>Balayage</h3>
+          <p>Hand-painted soft natural highlights.</p>
+          <div class="meta">3 hr — ₹1500</div>
+          <button>Book It</button>
+        </div>
+
+        <div class="svc">
+          <h3>Keratin Treatment</h3>
+          <p>Smoothing treatment for frizz control and shine.</p>
+          <div class="meta">2 hr — ₹2500</div>
+          <button>Book It</button>
+        </div>
+
+        <div class="svc">
+          <h3>Manicure</h3>
+          <p>Simple manicure with nail polish.</p>
+          <div class="meta">45 min — ₹180</div>
+          <button>Book It</button>
+        </div>
+
+        <div class="svc">
+          <h3>Facial (Hydrating)</h3>
+          <p>Refreshing facial for glowing skin.</p>
+          <div class="meta">1 hr — ₹500</div>
+          <button>Book It</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>Testimonials</h2>
+    <div class="test-row">
+      <div class="t"><p>"Best salon experience — friendly stylists and great cuts."</p><strong>- Riya S., Client</strong></div>
+      <div class="t"><p>"Color lasted and looked natural. Highly recommend."</p><strong>- Aman K., Client</strong></div>
+      <div class="t"><p>"Quick and professional service for my bridal makeup."</p><strong>- Neha P., Client</strong></div>
+    </div>
+  </section>
+
+  <!-- Contact area with bokeh background -->
+  <section id="contact" class="contact-cta">
+    <div class="wrap">
+      <div class="contact-box">
+        <h3 style="margin:6px 0">Visit Us / Book</h3>
+        <p style="margin:6px 0;color:#ddd;font-size:14px">123 Blossom Lane, City • Mon-Sat: 10am-8pm</p>
+        <form onsubmit="event.preventDefault();alert('Demo booking sent');this.reset();">
+          <input placeholder="Full name" required>
+          <input type="email" placeholder="Email" required>
+          <input placeholder="Phone" required>
+          <select><option>Choose service</option><option>Haircut</option><option>Balayage</option><option>Keratin</option></select>
+          <textarea rows="3" placeholder="Message (optional)"></textarea>
+          <button type="submit">Send Booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="yr"></span> RAJESHWARA — Student Project • Images: Unsplash/Wix (for demo)
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
+  </script>
+</body>
+</html>
